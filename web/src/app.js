@@ -81,9 +81,7 @@ async function runSevenBall(assets) {
     onKey: keydown,
     onDing: ding,
     onFocus: active => { focused = active; if (active) requestTick(); },
-    onVisibility: hidden => { if (!hidden) requestTick(); },
-    onClose: () => { cancelMotion(); panels.reset(); },
-    onReopen: () => newGame(true)
+    onVisibility: hidden => { if (!hidden) requestTick(); }
   });
   const view = createView(shell.client, assets, art);
   panels = createPanels(shell, assets, () => records, save);
@@ -103,10 +101,10 @@ async function runSevenBall(assets) {
     board.setAttribute('aria-busy', 'false');
   }
 
-  function newGame(reopen) {
+  function newGame(initial) {
     cancelMotion();
     records = readRecords() || records;
-    if (reopen) game = new SevenBall.Game();
+    if (initial) game = new SevenBall.Game();
     else game.restart();
     cursor.hidden = true;
     cursorIndex = game.board.findIndex(Boolean);

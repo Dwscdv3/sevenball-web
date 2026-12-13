@@ -191,7 +191,6 @@ function createPanels(shell, assets, records, save) {
     ranks: showRanks, about: () => showInfo(true), rules: () => showInfo(false),
     entry: showEntry, key,
     get locked() { return opened.has('Panel1') || opened.has('inputname'); },
-    get visible() { return opened.size > 0; },
-    reset() { display.replaceChildren(); opened.clear(); lastName = ''; shell.refresh(); }
+    get visible() { return opened.size > 0; }
   };
 }

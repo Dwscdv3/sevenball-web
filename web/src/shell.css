@@ -83,7 +83,7 @@ html.pan body { overflow: visible; }
   width: 16px; height: 14px; position: relative; margin: 0;
   color: black; outline: none;
 }
-.shell-window .title-bar-controls button.press, #shell-launch.task:active {
+.shell-window .title-bar-controls button.press, #shell-launch:active {
   box-shadow: var(--win-pressed);
 }
 .shell-window .title-bar-controls button:disabled { color: var(--win-shadow); }
@@ -159,16 +159,15 @@ html.moving, html.moving * { cursor: move !important; }
 }
 .win-alert .buttons { display: flex; justify-content: center; margin-top: 14px; }
 
-/* 浏览器没有任务栏。最小化时保留一个任务按钮，退出后保留桌面图标。 */
+/* 浏览器没有任务栏。最小化时保留一个任务按钮。 */
 #shell-launch {
   position: fixed; bottom: 4px; left: 4px; height: 24px; width: 154px;
   padding: 0 5px; text-align: left; white-space: nowrap;
 }
 #shell-launch img { width: 16px; height: 16px; margin-right: 4px; vertical-align: middle; }
-#shell-launch.shortcut {
-  left: 50%; bottom: 50%; transform: translate(-50%, 50%); width: auto;
-  height: auto; text-align: center; background: transparent; color: white; box-shadow: none;
-}
-#shell-launch.shortcut img { display: block; width: 32px; height: 32px; margin: 0 auto 4px; }
 #shell-launch:focus { outline: 1px dotted black; outline-offset: -4px; }
-#shell-launch.shortcut:focus span { background: navy; outline: 1px dotted white; }
+.close-hint {
+  position: fixed; z-index: 9999; bottom: 8px; left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 32px); padding: 5px 8px; pointer-events: none;
+  background: #ffffe1; color: black; border: 1px solid black; font: 12px/1.5 SimSun, sans-serif;
+}

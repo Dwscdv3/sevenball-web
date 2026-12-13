@@ -243,40 +243,49 @@
         options.onFocus?.(focused);
       }
     }
-    function hide(kind) {
+    function minimize() {
       if (status !== 'open' || modal) return false;
       closeMenus();
       finishDrag();
       returnFocus = document.activeElement;
-      status = kind;
+      status = 'minimized';
       main.element.hidden = true;
       root.classList.remove('pan');
-      launch.className = kind === 'closed' ? 'shortcut' : 'task';
-      launch.title = (kind === 'closed' ? '重新打开' : '还原') + options.title;
+      launch.title = '还原' + options.title;
       launch.hidden = false;
       launch.focus({ preventScroll: true });
       syncFocus();
       options.onVisibility?.(true);
       return true;
     }
-    function minimize() { return hide('minimized'); }
+    let closeTimer;
     function close() {
       if (modal) return modal.close();
-      if (status !== 'open' || options.onClose?.() === false) return false;
-      return hide('closed');
+      if (status !== 'open') return false;
+      closeMenus();
+      finishDrag();
+      // 在用户操作内直接关页。浏览器拒绝时保留对局，不中断动画或遮挡结算对话框。
+      try { window.close(); } catch {}
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        if (window.closed || document.hidden || modal || status !== 'open') return;
+        if (document.querySelector('.close-hint')) return;
+        const hint = append(document.body, 'div', 'close-hint');
+        hint.setAttribute('role', 'status');
+        hint.textContent = '浏览器未允许自动关闭，请手动关闭此标签页。';
+        setTimeout(() => hint.remove(), 4500);
+      }, 200);
+      return true;
     }
     function reopen() {
       if (status === 'open') return;
-      const restart = status === 'closed';
       status = 'open';
       launch.hidden = true;
       main.element.hidden = false;
       deskActive = true;
-      if (restart) main.x = main.y = 0;
       fit();
-      if (!restart) returnFocus?.focus({ preventScroll: true });
+      returnFocus?.focus({ preventScroll: true });
       syncFocus();
-      if (restart) options.onReopen?.();
       options.onVisibility?.(false);
       refresh();
     }

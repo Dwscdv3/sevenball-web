@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七色彩珠 · 忠实复刻版</title>
+<meta name="description" content="七色彩珠 V1.0 网页移植。将五个以上同色彩珠连成横、竖或斜线即可得分。Windows 版作者：杨春林。">
+<link rel="icon" type="image/png" href="__ICON__">
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<noscript>请启用 JavaScript 以运行七色彩珠。</noscript>
+<script>
+__CODE__
+runSevenBall(__ASSETS__).catch(error => {
+  const msg = document.createElement('p');
+  msg.textContent = '七色彩珠加载失败。' + error.message;
+  document.body.append(msg);
+  console.error(error);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+#client {
+  overflow: hidden;
+  background: #800000;
+}
+#client canvas {
+  position: absolute;
+  display: block;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+#board {
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.reader-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#keyboard-cell {
+  position: absolute;
+  pointer-events: none;
+  width: 38px;
+  height: 38px;
+  outline: 1px dotted #000;
+  box-shadow: 0 0 0 1px white;
+}
+
+/* Delphi VCL 的面板边框，位置和尺寸取自窗体资源。 */
+#panels {
+  --outside: inset -1px -1px #a0a0a0, inset 1px 1px white;
+  --inside: inset -2px -2px white, inset 2px 2px #a0a0a0;
+  --well: inset -1px -1px white, inset 1px 1px #a0a0a0,
+          inset -2px -2px #e3e3e3, inset 2px 2px #696969;
+  --raised: inset -1px -1px #696969, inset 1px 1px white,
+            inset -2px -2px #a0a0a0, inset 2px 2px #e3e3e3;
+  --panel-font: 16px/16px "SimSun", "宋体", "NSimSun", "Songti SC", serif;
+}
+.panel, .panel > * {
+  position: absolute;
+  box-sizing: border-box;
+}
+.panel {
+  background: #f0f0f0;
+  box-shadow: var(--outside), var(--inside);
+  font: var(--panel-font);
+}
+#Panel3 {
+  background: #a6caf0;
+  box-shadow: var(--outside);
+}
+#Panel2 { background: #c0dcc0; }
+.lettering {
+  display: block;
+  white-space: pre;
+  overflow: hidden;
+  color: transparent;
+  background: var(--letters) no-repeat;
+  image-rendering: pixelated;
+}
+.memo {
+  overflow: hidden;
+  outline: 0;
+  box-shadow: var(--well);
+  padding: 3px;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
+.memo::selection, .memo ::selection {
+  background: navy;
+  color: white;
+}
+#Memo1 {
+  border: none;
+  box-shadow: var(--well), inset 3px 3px #a0a0a0, inset -3px -3px #a0a0a0,
+              inset 4px 4px #f0f0f0, inset -4px -4px #f0f0f0;
+  padding: 5px;
+  background: #a6caf0;
+}
+#Memo1 .rank-row {
+  display: flex;
+  align-items: flex-start;
+  height: 16px;
+  line-height: 16px;
+  white-space: pre;
+}
+#Memo1 .rank-row > span { flex: none; }
+#Memo1 .rank-row .rank-pad { width: 40px; }
+#Memo1 .rank-row .rank-gap { flex: 0 1 56px; min-width: 4px; }
+.rank-player {
+  height: 16px;
+  max-width: calc(100% - 100px - var(--digits));
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#Memo3 { background: #ff0; }
+#Memo2 { background: #800000; }
+#Memo2 .viewport {
+  /* VCL 每次显示 23 个完整行，最后一个换行也占一行。 */
+  height: 368px;
+  width: 386px;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: none;
+  outline: none;
+}
+#Memo2 .viewport::-webkit-scrollbar { display: none; }
+#Memo2 .viewport::after { content: ''; display: block; height: 16px; }
+#Memo2 .scroll {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  right: 2px;
+  width: 17px;
+  box-sizing: border-box;
+  border-left: 1px solid white;
+  background: #f0f0f0;
+  touch-action: none;
+  user-select: none;
+  cursor: default;
+}
+#Memo2 .thumb {
+  position: absolute;
+  top: 17px;
+  width: 2px;
+  left: 7px;
+  height: 285px;
+  background: #858585;
+}
+#Memo2 .thumb::before, #Memo2 .thumb::after {
+  content: '';
+  position: absolute;
+  height: 1px;
+  width: 2px;
+  left: 0;
+  top: 0;
+  background: linear-gradient(90deg, #929292 50%, #939393 50%);
+}
+#Memo2 .thumb::after { top: auto; bottom: 0; }
+#Memo2 .scroll:hover .thumb { width: 8px; left: 4px; border-radius: 4px; }
+#Memo2 .scroll:hover .thumb::before, #Memo2 .scroll:hover .thumb::after { display: none; }
+.panel .bit-button {
+  min-width: 0;
+  padding: 0;
+  background: #f0f0f0;
+  box-shadow: var(--raised);
+  font: var(--panel-font);
+}
+.panel .bit-button.press { box-shadow: var(--well); }
+.panel .bit-button > .check {
+  position: absolute;
+  left: 8px;
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  background: var(--checks) no-repeat;
+  image-rendering: pixelated;
+}
+.panel .bit-button > .confirm {
+  position: absolute;
+  left: 28px;
+  top: 5px;
+}
+.panel .bit-button.press > * { transform: translate(1px, 1px); }
+#inputname .prompt { left: 30px; top: 41px; }
+.name-field {
+  appearance: none;
+  padding: 3px 4px;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: var(--well);
+  background: white;
+  color: black;
+  font: var(--panel-font);
+}
+@media (forced-colors: active) {
+  .lettering { background: none; color: CanvasText; }
+}

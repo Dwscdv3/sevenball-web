@@ -1,0 +1,11 @@
+/web/*.html
+/web/src/assets/
+/work/
+/dist/
+__pycache__/
+*.exe
+*.wav
+*.apk
+*.jks
+*.p12
+.env*

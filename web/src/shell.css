@@ -1,0 +1,174 @@
+/*! 窗口、浮雕与图标改自连连看忠实复刻版与 98.css v0.1.20
+ * https://github.com/jdan/98.css
+ * Copyright 2020 Jordan Scales
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+:root {
+  /* 按对比.png 的原色取样。右下外边先画，覆盖右上、左下两个交角。 */
+  --win-face: #c0c0c0;
+  --win-shadow: #808080;
+  --win-select: #000080;
+  --font-ui: SimSun, "宋体", Tahoma, sans-serif;
+  --win-frame: inset -1px -1px black, inset 1px 1px #dfdfdf,
+               inset -2px -2px var(--win-shadow), inset 2px 2px white;
+  --win-button: inset -1px -1px black, inset 1px 1px white,
+                inset -2px -2px var(--win-shadow), inset 2px 2px #dfdfdf;
+  --win-pressed: inset -1px -1px white, inset 1px 1px black,
+                 inset -2px -2px #dfdfdf, inset 2px 2px var(--win-shadow);
+}
+html.font-sans {
+  --font-ui: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB",
+             "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
+}
+html, body { margin: 0; width: 100%; height: 100%; background: #008080; overflow: hidden; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.pan { overflow: auto; }
+html.pan body { overflow: visible; }
+.shell-window, #shell-launch {
+  font: 12px var(--font-ui); color: black; cursor: default;
+  -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
+  -webkit-user-select: none; user-select: none;
+}
+.shell-window :is(input, textarea, [contenteditable]) {
+  -webkit-user-select: text; user-select: text; -webkit-touch-callout: default;
+}
+.shell-window {
+  position: absolute; transform-origin: 0 0; box-sizing: content-box;
+  padding: 3px; background: var(--win-face); box-shadow: var(--win-frame);
+  isolation: isolate; width: max-content;
+}
+#client { position: relative; z-index: 0; }
+.shell-window [hidden], .shell-window[hidden], #shell-launch[hidden] { display: none !important; }
+.shell-window > .title-bar, #menubar, .win-popup.system-menu, #shell-launch {
+  box-sizing: border-box; touch-action: none; white-space: nowrap;
+}
+.shell-window > .title-bar {
+  height: 18px; padding: 0 2px; display: flex; align-items: center;
+  justify-content: space-between; color: white;
+  --caption-end: calc(100% - 18px);
+  background: linear-gradient(90deg, navy 18px, #1084d0 var(--caption-end));
+}
+#app > .title-bar { --caption-end: calc(100% - 54px); }
+.shell-window > .title-bar.inactive {
+  background: linear-gradient(90deg, grey 18px, #b5b5b5 var(--caption-end)); color: var(--win-face);
+}
+.shell-window .title-bar-text {
+  display: flex; align-items: center; margin-right: 6px;
+  font-weight: normal; height: 18px; overflow: hidden;
+}
+.shell-window .title-bar-text .ico { width: 16px; height: 16px; margin-right: 2px; image-rendering: pixelated; -webkit-user-drag: none; }
+.shell-window .title-bar-controls { display: flex; }
+.shell-window .title-bar-controls button, #shell-launch {
+  border: 0; border-radius: 0; cursor: default; padding: 0;
+  background: var(--win-face); box-shadow: var(--win-button);
+}
+.shell-window .title-bar-controls button {
+  width: 16px; height: 14px; position: relative; margin: 0;
+  color: black; outline: none;
+}
+.shell-window .title-bar-controls button.press, #shell-launch.task:active {
+  box-shadow: var(--win-pressed);
+}
+.shell-window .title-bar-controls button:disabled { color: var(--win-shadow); }
+/* 间隙只给按钮；内部同名 svg.close 再加一次会把叉号挤到右边。 */
+.shell-window .title-bar-controls > button.close { margin-left: 2px; }
+.shell-window .title-bar-controls button > svg { position: absolute; left: 4px; top: 3px; }
+.shell-window .title-bar-controls button.minimize > svg { top: 9px; }
+.shell-window .title-bar-controls button.maximize > svg { left: 3px; top: 2px; }
+.shell-window .title-bar-controls button.press > svg { margin: 1px 0 0 1px; }
+.shell-window .title-bar-controls button:disabled > svg, .win-popup .disabled:not(.kbsel) > svg {
+  filter: drop-shadow(1px 1px white);
+}
+
+/* 20 像素高的菜单栏。浮雕上下各让 1px，按下时只移动文字。 */
+#menubar { display: flex; height: 20px; position: relative; z-index: 1; }
+#menubar > div { padding: 3px 6px; line-height: 14px; position: relative; }
+#menubar > div:is(.hover, .kbsel, .open)::before {
+  content: ""; position: absolute; inset: 1px 0; pointer-events: none;
+  box-shadow: inset -1px -1px var(--win-shadow), inset 1px 1px white;
+}
+#menubar > div:is(.open, .kbsel) { padding: 4px 5px 2px 7px; }
+#menubar > div:is(.open, .kbsel)::before { box-shadow: inset -1px -1px white, inset 1px 1px var(--win-shadow); }
+#menubar .ak, .win-popup.system-menu .ak { text-decoration: underline; }
+#menubar > div.disabled, .win-popup .item.disabled { color: var(--win-shadow); text-shadow: 1px 1px white; }
+.title-bar.inactive + #menubar > div { color: var(--win-shadow); text-shadow: none; }
+#menubar > div.disabled::before { content: none; }
+.win-popup {
+  /* 下拉上沿紧贴按下的浮雕，覆盖菜单栏末行的 1px 灰底。 */
+  position: absolute; z-index: 2; top: calc(100% - 1px); left: 0;
+  padding: 3px; width: max-content; background: var(--win-face);
+  box-shadow: var(--win-frame); color: black;
+  text-shadow: none; box-sizing: border-box;
+}
+.win-popup.system-menu { min-width: 161px; }
+.win-popup .item {
+  position: relative; display: flex; justify-content: space-between; gap: 18px;
+  padding: 3px 21px; line-height: 12px;
+}
+.system-menu .item { padding-left: 17px; padding-right: 13px; }
+.system-menu.max-default { min-width: 168px; }
+.system-menu.max-default .item { padding-right: 19px; }
+.win-popup .item > svg { position: absolute; left: 4px; top: 4px; }
+.win-popup .item > svg.minimize { left: 5px; top: 11px; }
+.win-popup .item > svg.maximize { top: 3px; }
+.win-popup .item > svg.close { left: 5px; }
+.win-popup .item > svg.check { left: 6px; top: 5px; shape-rendering: crispEdges; }
+.win-popup .item.bold { font-weight: bold; }
+.win-popup .item.kbsel {
+  background: var(--win-select); color: white; text-shadow: none;
+}
+.win-popup .item.disabled.kbsel { color: var(--win-shadow); }
+.win-popup .sep { height: 1px; margin: 3px 1px 5px; background: var(--win-shadow); box-shadow: 0 1px white; }
+html.moving, html.moving * { cursor: move !important; }
+
+/* 系统提示是独立模态窗口。没有投影或暗化背景。 */
+#dlg { z-index: 4; }
+.win-button {
+  border: 0; border-radius: 0; min-height: 23px; min-width: 75px; padding: 0 12px;
+  background: var(--win-face); box-shadow: var(--win-button); color: black;
+  font: 12px var(--font-ui); cursor: default;
+}
+.win-button:focus { outline: 1px dotted black; outline-offset: -4px; }
+.win-button[data-default] { box-shadow: 0 0 0 1px black, var(--win-button); }
+.win-button.press { box-shadow: inset 1px 1px grey, inset -1px -1px grey, 0 0 0 1px black; }
+.win-button > span { display: inline-block; position: relative; top: -1px; }
+.win-button.press > span { left: 1px; top: 0; }
+.win-alert { padding: 12px 14px 11px; }
+.win-alert .message { display: flex; gap: 12px; align-items: center; }
+.win-alert .message > span { white-space: pre-wrap; line-height: 1.6; }
+.win-alert .error {
+  flex: none; width: 32px; height: 32px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'%3E%3Ccircle cx='18' cy='18' r='13.5' fill='gray'/%3E%3Ccircle cx='15' cy='15' r='14.5' fill='black'/%3E%3Ccircle cx='14' cy='14' r='13.5' fill='%23800000'/%3E%3Ccircle cx='13' cy='13' r='12.5' fill='red'/%3E%3Cpath fill='white' d='M2 12H3V9H4V7H5V6H6V5H7V4H9V3H12V2H8V3H6V4H5V5H4V6H3V8H2Z M6 9L9 6L14 11L19 6L22 9L17 14L22 19L19 22L14 17L9 22L6 19L11 14Z'/%3E%3C/svg%3E") no-repeat;
+}
+.win-alert .buttons { display: flex; justify-content: center; margin-top: 14px; }
+
+/* 浏览器没有任务栏。最小化时保留一个任务按钮，退出后保留桌面图标。 */
+#shell-launch {
+  position: fixed; bottom: 4px; left: 4px; height: 24px; width: 154px;
+  padding: 0 5px; text-align: left; white-space: nowrap;
+}
+#shell-launch img { width: 16px; height: 16px; margin-right: 4px; vertical-align: middle; }
+#shell-launch.shortcut {
+  left: 50%; bottom: 50%; transform: translate(-50%, 50%); width: auto;
+  height: auto; text-align: center; background: transparent; color: white; box-shadow: none;
+}
+#shell-launch.shortcut img { display: block; width: 32px; height: 32px; margin: 0 auto 4px; }
+#shell-launch:focus { outline: 1px dotted black; outline-offset: -4px; }
+#shell-launch.shortcut:focus span { background: navy; outline: 1px dotted white; }
